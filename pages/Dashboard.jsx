@@ -1,15 +1,17 @@
 const { useEffect, useState } = React
-import {Chart} from '../cmps/Chart.jsx'
+const { useSelector } = ReactRedux
+
+import { Chart } from '../cmps/Chart.jsx'
 import { todoService } from '../services/todo.service.js'
+import { loadTodos } from '../store/actions/todo.actions.js'
 
 export function Dashboard() {
 
-    const [todos, setTodos] = useState([])
+    const todos = useSelector(storeState => storeState.todos)
     const [importanceStats, setImportanceStats] = useState([])
 
-    useEffect(()=>{
-        todoService.query()
-            .then(setTodos)
+    useEffect(() => {
+        if (!todos.length) loadTodos()
         todoService.getImportanceStats()
             .then(setImportanceStats)
     }, [])
@@ -21,7 +23,7 @@ export function Dashboard() {
             <h2>Statistics for {todos.length} Todos</h2>
             <hr />
             <h4>By Importance</h4>
-            <Chart data={importanceStats}/>
+            <Chart data={importanceStats} />
         </section>
     )
 }

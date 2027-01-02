@@ -1,7 +1,7 @@
 import { todoService } from '../../services/todo.service.js'
 import { store } from '../store.js'
-import { SET_TODOS, REMOVE_TODO, UPDATE_TODO, SET_IS_LOADING } from '../store.js'
-
+import { SET_TODOS, REMOVE_TODO, UPDATE_TODO, ADD_TODO, SET_IS_LOADING } from '../store.js'
+import { updateActivities } from './user.actions.js'
 
 export function loadTodos(filterBy) {
     store.dispatch({ type: SET_IS_LOADING, isLoading: true })

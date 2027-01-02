@@ -4,7 +4,8 @@ export const utilService = {
     getRandomIntInclusive,
     loadFromStorage,
     saveToStorage,
-    animateCSS
+    animateCSS,
+    getTimeAgo
 }
 
 function makeId(length = 6) {
@@ -57,4 +58,17 @@ function animateCSS(el, animation='bounce') {
 
         el.addEventListener('animationend', handleAnimationEnd, { once: true })
     })
+}
+
+function getTimeAgo(at) {
+    const minutes = Math.floor((Date.now() - at) / 60000)
+
+    if (minutes === 0) return 'Just now'
+    if (minutes < 60) return `${minutes} min ago`
+
+    const hours = Math.floor(minutes / 60)
+    if (hours < 24) return `${hours} hr ago`
+
+    const days = Math.floor(hours / 24)
+    return `${days}d ago`
 }

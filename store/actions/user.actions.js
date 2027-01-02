@@ -54,3 +54,14 @@ export function updateActivities(txt) {
             store.dispatch({ type: SET_USER, loggedinUser })
         })
 }
+
+export function updateUser(userToUpdate) {
+    return userService.updateUser(userToUpdate)
+        .then(loggedinUser => {
+            store.dispatch({ type: SET_USER, loggedinUser })
+        })
+        .catch(err => {
+            console.error('Failed to update user', err)
+            throw err
+        })
+}

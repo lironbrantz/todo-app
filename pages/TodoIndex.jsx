@@ -4,6 +4,8 @@ import { DataTable } from "../cmps/data-table/DataTable.jsx"
 import { todoService } from "../services/todo.service.js"
 import { showErrorMsg, showSuccessMsg } from "../services/event-bus.service.js"
 import { loadTodos, removeTodo, saveTodo } from '../store/actions/todo.actions.js'
+import { updateBalance } from '../store/actions/user.actions.js'
+
 const { useState, useEffect } = React
 const { useSelector } = ReactRedux
 
@@ -13,6 +15,7 @@ export function TodoIndex() {
 
     const todos = useSelector((storeState) => storeState.todos)
     const isLoading = useSelector(storeState => storeState.isLoading)
+    const loggedinUser = useSelector(storeState => storeState.loggedinUser)
 
     // Special hook for accessing search-params:
     const [searchParams, setSearchParams] = useSearchParams()
@@ -44,6 +47,9 @@ export function TodoIndex() {
         const todoToSave = { ...todo, isDone: !todo.isDone }
         saveTodo(todoToSave)
             .then((savedTodo) => {
+                if (savedTodo.isDone && loggedinUser) {
+                    return updateBalance(10)
+                }
                 showSuccessMsg(`Todo is ${(savedTodo.isDone) ? 'done' : 'back on your list'}`)
             })
             .catch(err => {

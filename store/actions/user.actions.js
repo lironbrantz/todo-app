@@ -41,9 +41,9 @@ export function logout() {
 
 }
 
-    function onLogout() {
-        logout()
-            .catch((err) => {
-                showErrorMsg('OOPs try again')
-            })
-    }
+export function updateBalance(diff) {
+    return userService.updateBalance(diff)
+        .then(loggedinUser => {
+            store.dispatch({ type: SET_USER, loggedinUser })
+        })
+}

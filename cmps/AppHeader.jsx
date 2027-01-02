@@ -6,7 +6,7 @@ const { useSelector } = ReactRedux
 import { UserMsg } from "./UserMsg.jsx"
 import { LoginSignup } from './LoginSignup.jsx'
 import { showErrorMsg } from '../services/event-bus.service.js'
-import { logout} from '../store/actions/user.actions.js'
+import { logout } from '../store/actions/user.actions.js'
 
 export function AppHeader() {
     const navigate = useNavigate()
@@ -27,6 +27,7 @@ export function AppHeader() {
                 {loggedinUser ? (
                     < section >
                         <Link to={`/user/${loggedinUser._id}`}>Hello {loggedinUser.fullname}</Link>
+                        <p>Your balance: {loggedinUser.balance}</p>
                         <button onClick={onLogout}>Logout</button>
                     </ section >
                 ) : (

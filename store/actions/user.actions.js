@@ -47,3 +47,10 @@ export function updateBalance(diff) {
             store.dispatch({ type: SET_USER, loggedinUser })
         })
 }
+
+export function updateActivities(txt) {
+    return userService.addActivity(txt)
+        .then(loggedinUser => {
+            store.dispatch({ type: SET_USER, loggedinUser })
+        })
+}
